@@ -9,7 +9,7 @@
 
 ## What it does
 
-Calculates the full Jacobian matrix of a model - a species-by-species matrix, with identical row and column species orderings. Split out from the former single `Jacobian` class (which distinguished full vs. reduced via an `isFull` flag) into its own `_type`, alongside `JacobianReduced`.
+Calculates the full Jacobian matrix of a model - a species-by-species matrix, with identical row and column species orderings. See also `JacobianReduced`.
 
 This is an implementation of KISAO:0000812 (full Jacobian).
 
