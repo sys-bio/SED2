@@ -10,7 +10,7 @@ set(JSONCONS_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
   jsoncons
   GIT_REPOSITORY https://github.com/danielaparker/jsoncons.git
-  GIT_TAG v0.176.0
+  GIT_TAG v1.10.0
 )
 FetchContent_MakeAvailable(jsoncons)
 
