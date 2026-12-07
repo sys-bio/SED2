@@ -13,3 +13,7 @@ ASCII only, in all files. In particular, use a plain hyphen (-) instead of an em
 ## Multi-Target Consistency
 
 This project generates three separate libraries at once, in C++, Java, and Python (see Design.md).  A "phase" here just means whatever scope of work is currently being implemented - a single unit worth merging - not a step in some predefined, sequenced roadmap; Design.md doesn't define phases because there's nothing beyond that to define.  Within a phase of work, Python may be designed and implemented first.  Its first pass must still add stubs for Java and C++ - raising or returning a clear not-yet-implemented error - so neither target is left silently absent.  Real Java and C++ implementations must land before that phase is merged.  Never merge a phase with only Python actually implemented.
+
+## Warnings
+
+Never turn off or hide a compiler, linter or build warning (no -Wno-... flags, pragmas, filters or CI settings), including one that comes from a third-party dependency.  Fix the cause, for example by changing our code or the generator, or by changing the dependency's version.  If it cannot be fixed, tell the user and leave the warning visible.

@@ -63,8 +63,8 @@
 # package (.tar.gz and .zip) - and smoke-test the packaged artifact itself
 # (wheel installed into a clean virtualenv; jar contents checked; C++ package
 # consumed through add_subdirectory()), then upload each as a workflow
-# artifact (release-<version>-python / -java / -cpp / -js, so downloading one
-# gives release-<version>-<platform>.zip) on every run. CI does
+# artifact (libsed2-<version>-py3-none-any.whl, and libsed2-v<version>-java /
+# -cpp / -js, so downloading one gives <artifact name>.zip) on every run. CI does
 # not create or touch any GitHub release: to release, download the artifacts
 # from a run's summary page and attach them to a release by hand, and to
 # update a release, replace its files with the ones from a newer run. All
@@ -516,7 +516,7 @@ jobs:
   # distributable for its platform from this run's fresh generated/ tree,
   # smoke-tests that artifact (not the source tree), and uploads it. Runs on
   # every CI run. Nothing here creates or edits a GitHub release - download
-  # the release-<version>-<platform> artifacts from the run page and attach
+  # the libsed2-* artifacts from the run page and attach
   # them by hand.
   # ---------------------------------------------------------------------
 
@@ -581,7 +581,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@main
         with:
-          name: release-${{ needs.regenerate.outputs.version }}-python
+          name: libsed2-${{ needs.regenerate.outputs.version }}-py3-none-any.whl
           path: dist/*.whl
           retention-days: 30
 
@@ -623,7 +623,7 @@ jobs:
           ls -l dist
       - uses: actions/upload-artifact@main
         with:
-          name: release-${{ needs.regenerate.outputs.version }}-java
+          name: libsed2-v${{ needs.regenerate.outputs.version }}-java
           path: dist/*
           retention-days: 30
 
@@ -653,7 +653,7 @@ jobs:
         # tests/ - they need this repository's fixtures/.
         run: |
           set -eu
-          name="libsed2-cpp-${VERSION}"
+          name="libsed2-v${VERSION}-cpp"
           mkdir -p "dist/$name"
           cp -r generated/cpp/CMakeLists.txt generated/cpp/include generated/cpp/src "dist/$name/"
           cp LICENSE VERSION.txt "dist/$name/"
@@ -667,7 +667,7 @@ jobs:
 
           Use it from another CMake project:
 
-              add_subdirectory(libsed2-cpp-${VERSION})
+              add_subdirectory(libsed2-v${VERSION}-cpp)
               target_link_libraries(myapp PRIVATE libsed2::libsed2)
 
           and in code:
@@ -691,10 +691,10 @@ jobs:
         run: |
           set -eu
           mkdir "$RUNNER_TEMP/pkg"
-          tar -C "$RUNNER_TEMP/pkg" -xzf "dist/libsed2-cpp-${VERSION}.tar.gz"
+          tar -C "$RUNNER_TEMP/pkg" -xzf "dist/libsed2-v${VERSION}-cpp.tar.gz"
           cmake -S templates/cpp/release-smoke -B "$RUNNER_TEMP/smoke-build" \
             -DCMAKE_BUILD_TYPE=Release \
-            -DLIBSED2_DIR="$RUNNER_TEMP/pkg/libsed2-cpp-${VERSION}" \
+            -DLIBSED2_DIR="$RUNNER_TEMP/pkg/libsed2-v${VERSION}-cpp" \
             -DEXPECTED_VERSION="${VERSION}"
           cmake --build "$RUNNER_TEMP/smoke-build" -j"$(nproc)"
           set -- fixtures/handwritten/pass-*.sed2.json
@@ -702,7 +702,7 @@ jobs:
           for f in "$@"; do "$RUNNER_TEMP/smoke-build/smoke" "$f"; done
       - uses: actions/upload-artifact@main
         with:
-          name: release-${{ needs.regenerate.outputs.version }}-cpp
+          name: libsed2-v${{ needs.regenerate.outputs.version }}-cpp
           path: |
             dist/*.tar.gz
             dist/*.zip
@@ -775,6 +775,6 @@ jobs:
           JS
       - uses: actions/upload-artifact@main
         with:
-          name: release-${{ needs.regenerate.outputs.version }}-js
+          name: libsed2-v${{ needs.regenerate.outputs.version }}-js
           path: dist/*
           retention-days: 30
