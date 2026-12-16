@@ -67,7 +67,7 @@ std::string describe(const ParsedReference& p) {
 SedBase* sub_task(SEDDocument& doc, const std::string& loop_id, const std::string& sub_id) {
     auto* loop = dynamic_cast<Loop*>(doc.get_task(loop_id));
     EXPECT_NE(loop, nullptr);
-    return loop ? loop->get_subTasks_item(sub_id) : nullptr;
+    return loop ? loop->get_subTask(sub_id) : nullptr;
 }
 
 }  // namespace
@@ -121,12 +121,12 @@ TEST(ApiTest, IdOfNestedElements) {
     ASSERT_NE(loop, nullptr);
     EXPECT_EQ(loop->get_subTasks(), (Strings{"s1", "s2"}));
     for (const auto& id : loop->get_subTasks()) {
-        SedBase* sub = loop->get_subTasks_item(id);
+        SedBase* sub = loop->get_subTask(id);
         EXPECT_EQ(sub->get_id(), id);
         EXPECT_EQ(sub->get_parent(), loop);   // the owning element, not the collection
     }
-    EXPECT_EQ(loop->get_loopVariables_item("lv1")->get_id(), "lv1");
-    EXPECT_EQ(loop->get_aggregateOutputVariables_item("a1")->get_id(), "a1");
+    EXPECT_EQ(loop->get_loopVariable("lv1")->get_id(), "lv1");
+    EXPECT_EQ(loop->get_aggregateOutputVariable("a1")->get_id(), "a1");
 }
 
 TEST(ApiTest, TopLevelParentIsTheDocumentNotTheCollection) {
