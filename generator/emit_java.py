@@ -46,7 +46,7 @@ class cannot arise here by construction.
 from __future__ import annotations
 
 import os
-from .spec import SpecModel, Field, FlatClass
+from .spec import SpecModel, Field, FlatClass, singular
 
 PKG = "org.sed2test"  # default; emit_java_package() overrides this module-level
                       # value per invocation (see that function) so every
@@ -4180,10 +4180,11 @@ def _collection_field_decl_java(f: Field) -> str:
 def _collection_accessors_java(f: Field) -> str:
     ident = _java_ident(f.name)
     cap = _cap(ident)
+    item = singular(cap)
     lines = []
     if f.type.kind == "dict":
         lines.append(f"    public List<String> get{cap}() {{ return {ident}.ids(); }}")
-        lines.append(f"    public SedBase get{cap}Item(String itemId) {{ return {ident}.get(itemId); }}")
+        lines.append(f"    public SedBase get{item}(String itemId) {{ return {ident}.get(itemId); }}")
         lines.append(f"    public void add{cap}(String itemId, SedBase obj) {{ {ident}.add(itemId, obj); obj.attach(this, getDocument()); }}")
         lines.append(f"    public void insert{cap}(int index, String itemId, SedBase obj) {{ {ident}.insert(index, itemId, obj); obj.attach(this, getDocument()); }}")
         lines.append(f"    public void remove{cap}(String itemId) {{ {ident}.remove(itemId); }}")
@@ -4194,7 +4195,7 @@ def _collection_accessors_java(f: Field) -> str:
         # (SEDDocument.constants today; mirrors emit_python.py's
         # _collection_accessors any-dict branch).
         lines.append(f"    public List<String> get{cap}() {{ return {ident}.ids(); }}")
-        lines.append(f"    public JsonNode get{cap}Item(String itemId) {{ return {ident}.get(itemId); }}")
+        lines.append(f"    public JsonNode get{item}(String itemId) {{ return {ident}.get(itemId); }}")
         lines.append(f"    public void add{cap}(String itemId, JsonNode value) {{ {ident}.add(itemId, value); }}")
         lines.append(f"    public void insert{cap}(int index, String itemId, JsonNode value) {{ {ident}.insert(index, itemId, value); }}")
         lines.append(f"    public void remove{cap}(String itemId) {{ {ident}.remove(itemId); }}")

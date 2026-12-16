@@ -72,28 +72,28 @@ public:
     void unset_notes() { values_.erase("notes"); }
 
     std::vector<std::string> get_constants() const { return constants_.ids(); }
-    Json get_constants_item(const std::string& item_id) const { return constants_.get(item_id); }
+    Json get_constant(const std::string& item_id) const { return constants_.get(item_id); }
     void add_constants(const std::string& item_id, const Json& value) { constants_.add(item_id, value); }
     void insert_constants(size_t index, const std::string& item_id, const Json& value) { constants_.insert(index, item_id, value); }
     void remove_constants(const std::string& item_id) { constants_.remove(item_id); }
     void set_id_on_constants(const std::string& old_id, const std::string& new_id) { constants_.set_id(old_id, new_id); }
 
     std::vector<std::string> get_tasks() const { return tasks_.ids(); }
-    SedBase* get_tasks_item(const std::string& item_id) const { return tasks_.get(item_id); }
+    SedBase* get_task(const std::string& item_id) const { return tasks_.get(item_id); }
     void add_tasks(const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); tasks_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }
     void insert_tasks(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); tasks_.insert(index, item_id, std::move(obj)); raw->attach(this, get_document()); }
     void remove_tasks(const std::string& item_id) { tasks_.remove(item_id); }
     void set_id_on_tasks(const std::string& old_id, const std::string& new_id) { tasks_.set_id(old_id, new_id); }
 
     std::vector<std::string> get_outputs() const { return outputs_.ids(); }
-    SedBase* get_outputs_item(const std::string& item_id) const { return outputs_.get(item_id); }
+    SedBase* get_output(const std::string& item_id) const { return outputs_.get(item_id); }
     void add_outputs(const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); outputs_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }
     void insert_outputs(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); outputs_.insert(index, item_id, std::move(obj)); raw->attach(this, get_document()); }
     void remove_outputs(const std::string& item_id) { outputs_.remove(item_id); }
     void set_id_on_outputs(const std::string& old_id, const std::string& new_id) { outputs_.set_id(old_id, new_id); }
 
     std::vector<std::string> get_styles() const { return styles_.ids(); }
-    SedBase* get_styles_item(const std::string& item_id) const { return styles_.get(item_id); }
+    SedBase* get_style(const std::string& item_id) const { return styles_.get(item_id); }
     void add_styles(const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); styles_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }
     void insert_styles(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); styles_.insert(index, item_id, std::move(obj)); raw->attach(this, get_document()); }
     void remove_styles(const std::string& item_id) { styles_.remove(item_id); }
@@ -2282,21 +2282,21 @@ public:
     void unset_notes() { values_.erase("notes"); }
 
     std::vector<std::string> get_loopVariables() const { return loopVariables_.ids(); }
-    SedBase* get_loopVariables_item(const std::string& item_id) const { return loopVariables_.get(item_id); }
+    SedBase* get_loopVariable(const std::string& item_id) const { return loopVariables_.get(item_id); }
     void add_loopVariables(const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); loopVariables_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }
     void insert_loopVariables(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); loopVariables_.insert(index, item_id, std::move(obj)); raw->attach(this, get_document()); }
     void remove_loopVariables(const std::string& item_id) { loopVariables_.remove(item_id); }
     void set_id_on_loopVariables(const std::string& old_id, const std::string& new_id) { loopVariables_.set_id(old_id, new_id); }
 
     std::vector<std::string> get_subTasks() const { return subTasks_.ids(); }
-    SedBase* get_subTasks_item(const std::string& item_id) const { return subTasks_.get(item_id); }
+    SedBase* get_subTask(const std::string& item_id) const { return subTasks_.get(item_id); }
     void add_subTasks(const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); subTasks_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }
     void insert_subTasks(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); subTasks_.insert(index, item_id, std::move(obj)); raw->attach(this, get_document()); }
     void remove_subTasks(const std::string& item_id) { subTasks_.remove(item_id); }
     void set_id_on_subTasks(const std::string& old_id, const std::string& new_id) { subTasks_.set_id(old_id, new_id); }
 
     std::vector<std::string> get_aggregateOutputVariables() const { return aggregateOutputVariables_.ids(); }
-    SedBase* get_aggregateOutputVariables_item(const std::string& item_id) const { return aggregateOutputVariables_.get(item_id); }
+    SedBase* get_aggregateOutputVariable(const std::string& item_id) const { return aggregateOutputVariables_.get(item_id); }
     void add_aggregateOutputVariables(const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); aggregateOutputVariables_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }
     void insert_aggregateOutputVariables(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); aggregateOutputVariables_.insert(index, item_id, std::move(obj)); raw->attach(this, get_document()); }
     void remove_aggregateOutputVariables(const std::string& item_id) { aggregateOutputVariables_.remove(item_id); }
@@ -3636,14 +3636,14 @@ public:
     void remove_parameterRanges(size_t index) { parameterRanges_.remove(index); }
 
     std::vector<std::string> get_subTasks() const { return subTasks_.ids(); }
-    SedBase* get_subTasks_item(const std::string& item_id) const { return subTasks_.get(item_id); }
+    SedBase* get_subTask(const std::string& item_id) const { return subTasks_.get(item_id); }
     void add_subTasks(const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); subTasks_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }
     void insert_subTasks(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); subTasks_.insert(index, item_id, std::move(obj)); raw->attach(this, get_document()); }
     void remove_subTasks(const std::string& item_id) { subTasks_.remove(item_id); }
     void set_id_on_subTasks(const std::string& old_id, const std::string& new_id) { subTasks_.set_id(old_id, new_id); }
 
     std::vector<std::string> get_aggregateOutputVariables() const { return aggregateOutputVariables_.ids(); }
-    SedBase* get_aggregateOutputVariables_item(const std::string& item_id) const { return aggregateOutputVariables_.get(item_id); }
+    SedBase* get_aggregateOutputVariable(const std::string& item_id) const { return aggregateOutputVariables_.get(item_id); }
     void add_aggregateOutputVariables(const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); aggregateOutputVariables_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }
     void insert_aggregateOutputVariables(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); aggregateOutputVariables_.insert(index, item_id, std::move(obj)); raw->attach(this, get_document()); }
     void remove_aggregateOutputVariables(const std::string& item_id) { aggregateOutputVariables_.remove(item_id); }
@@ -3958,14 +3958,14 @@ public:
     void unset_notes() { values_.erase("notes"); }
 
     std::vector<std::string> get_subTasks() const { return subTasks_.ids(); }
-    SedBase* get_subTasks_item(const std::string& item_id) const { return subTasks_.get(item_id); }
+    SedBase* get_subTask(const std::string& item_id) const { return subTasks_.get(item_id); }
     void add_subTasks(const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); subTasks_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }
     void insert_subTasks(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); subTasks_.insert(index, item_id, std::move(obj)); raw->attach(this, get_document()); }
     void remove_subTasks(const std::string& item_id) { subTasks_.remove(item_id); }
     void set_id_on_subTasks(const std::string& old_id, const std::string& new_id) { subTasks_.set_id(old_id, new_id); }
 
     std::vector<std::string> get_aggregateOutputVariables() const { return aggregateOutputVariables_.ids(); }
-    SedBase* get_aggregateOutputVariables_item(const std::string& item_id) const { return aggregateOutputVariables_.get(item_id); }
+    SedBase* get_aggregateOutputVariable(const std::string& item_id) const { return aggregateOutputVariables_.get(item_id); }
     void add_aggregateOutputVariables(const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); aggregateOutputVariables_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }
     void insert_aggregateOutputVariables(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); aggregateOutputVariables_.insert(index, item_id, std::move(obj)); raw->attach(this, get_document()); }
     void remove_aggregateOutputVariables(const std::string& item_id) { aggregateOutputVariables_.remove(item_id); }
@@ -4326,7 +4326,7 @@ public:
     void unset_notes() { values_.erase("notes"); }
 
     std::vector<std::string> get_curves() const { return curves_.ids(); }
-    SedBase* get_curves_item(const std::string& item_id) const { return curves_.get(item_id); }
+    SedBase* get_curve(const std::string& item_id) const { return curves_.get(item_id); }
     void add_curves(const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); curves_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }
     void insert_curves(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); curves_.insert(index, item_id, std::move(obj)); raw->attach(this, get_document()); }
     void remove_curves(const std::string& item_id) { curves_.remove(item_id); }
@@ -4492,7 +4492,7 @@ public:
     void unset_notes() { values_.erase("notes"); }
 
     std::vector<std::string> get_surfaces() const { return surfaces_.ids(); }
-    SedBase* get_surfaces_item(const std::string& item_id) const { return surfaces_.get(item_id); }
+    SedBase* get_surface(const std::string& item_id) const { return surfaces_.get(item_id); }
     void add_surfaces(const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); surfaces_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }
     void insert_surfaces(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); surfaces_.insert(index, item_id, std::move(obj)); raw->attach(this, get_document()); }
     void remove_surfaces(const std::string& item_id) { surfaces_.remove(item_id); }

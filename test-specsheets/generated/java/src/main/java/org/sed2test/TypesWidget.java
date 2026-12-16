@@ -90,7 +90,7 @@ public final class TypesWidget extends SedBase {
     public void unsetLabel() { values.remove("label"); orRefIsRef.remove("label"); }
 
     public List<String> getExtras() { return extras.ids(); }
-    public JsonNode getExtrasItem(String itemId) { return extras.get(itemId); }
+    public JsonNode getExtra(String itemId) { return extras.get(itemId); }
     public void addExtras(String itemId, JsonNode value) { extras.add(itemId, value); }
     public void insertExtras(int index, String itemId, JsonNode value) { extras.insert(index, itemId, value); }
     public void removeExtras(String itemId) { extras.remove(itemId); }

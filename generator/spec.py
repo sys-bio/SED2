@@ -842,6 +842,34 @@ class _Composer:
         return None
 
 
+def singular(name: str) -> str:
+    """The item-accessor name for a collection field: its plural name without the trailing 's'.
+    Raises ValueError for a name that is not a regular plural."""
+    if not name.endswith("s") or name.endswith("ss") or len(name) < 2:
+        raise ValueError(f"collection field {name!r} is not a regular plural; its item accessor name is undefined")
+    return name[:-1]
+
+
+def check_collection_item_names(classes) -> None:
+    """Raises ValueError when a collection field's item accessor name (see singular) is also the name of
+    another field of the same class, or when the field name is not a regular plural."""
+    problems = []
+    for cname, c in classes.items():
+        names = {f.name for f in c.fields}
+        for f in c.fields:
+            if f.type.kind not in ("dict", "any-dict"):
+                continue
+            try:
+                item = singular(f.name)
+            except ValueError as e:
+                problems.append(f"{cname}: {e}")
+                continue
+            if item in names:
+                problems.append(f"{cname}: the item accessor for collection {f.name!r} collides with the field {item!r}")
+    if problems:
+        raise ValueError("collection item accessor problems:\n  " + "\n  ".join(problems))
+
+
 def check_outputs_json(classes) -> None:
     """Checks every class's outputs.json beyond its envelope shape:
       - against schema/outputs-meta.schema.json, when the jsonschema package
@@ -901,6 +929,7 @@ def load_spec(spec_root: str, document_class_hint: Optional[str] = None) -> Spec
     doc_entry = loader.class_dirs.get(doc_class)
     doc_version = os.path.basename(doc_entry["dir"]) if doc_entry else None
     check_outputs_json(composer.classes)
+    check_collection_item_names(composer.classes)
     model = SpecModel(
         classes=composer.classes,
         discriminators=composer.discriminators,

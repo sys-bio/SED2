@@ -45,14 +45,14 @@ public final class TestDocument extends SedBase {
     public void unsetVersion() { values.remove("version"); }
 
     public List<String> getWidgets() { return widgets.ids(); }
-    public SedBase getWidgetsItem(String itemId) { return widgets.get(itemId); }
+    public SedBase getWidget(String itemId) { return widgets.get(itemId); }
     public void addWidgets(String itemId, SedBase obj) { widgets.add(itemId, obj); obj.attach(this, getDocument()); }
     public void insertWidgets(int index, String itemId, SedBase obj) { widgets.insert(index, itemId, obj); obj.attach(this, getDocument()); }
     public void removeWidgets(String itemId) { widgets.remove(itemId); }
     public void setIdOnWidgets(String oldId, String newId) { widgets.setId(oldId, newId); }
 
     public List<String> getReports() { return reports.ids(); }
-    public SedBase getReportsItem(String itemId) { return reports.get(itemId); }
+    public SedBase getReport(String itemId) { return reports.get(itemId); }
     public void addReports(String itemId, SedBase obj) { reports.add(itemId, obj); obj.attach(this, getDocument()); }
     public void insertReports(int index, String itemId, SedBase obj) { reports.insert(index, itemId, obj); obj.attach(this, getDocument()); }
     public void removeReports(String itemId) { reports.remove(itemId); }
