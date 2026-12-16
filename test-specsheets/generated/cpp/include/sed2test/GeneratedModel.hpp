@@ -58,14 +58,14 @@ public:
     void unset_version() { values_.erase("version"); }
 
     std::vector<std::string> get_widgets() const { return widgets_.ids(); }
-    SedBase* get_widgets_item(const std::string& item_id) const { return widgets_.get(item_id); }
+    SedBase* get_widget(const std::string& item_id) const { return widgets_.get(item_id); }
     void add_widgets(const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); widgets_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }
     void insert_widgets(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); widgets_.insert(index, item_id, std::move(obj)); raw->attach(this, get_document()); }
     void remove_widgets(const std::string& item_id) { widgets_.remove(item_id); }
     void set_id_on_widgets(const std::string& old_id, const std::string& new_id) { widgets_.set_id(old_id, new_id); }
 
     std::vector<std::string> get_reports() const { return reports_.ids(); }
-    SedBase* get_reports_item(const std::string& item_id) const { return reports_.get(item_id); }
+    SedBase* get_report(const std::string& item_id) const { return reports_.get(item_id); }
     void add_reports(const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); reports_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }
     void insert_reports(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); reports_.insert(index, item_id, std::move(obj)); raw->attach(this, get_document()); }
     void remove_reports(const std::string& item_id) { reports_.remove(item_id); }
@@ -167,7 +167,7 @@ public:
     void unset_timeoutSeconds() { values_.erase("timeoutSeconds"); }
 
     std::vector<std::string> get_choices() const { return choices_.ids(); }
-    SedBase* get_choices_item(const std::string& item_id) const { return choices_.get(item_id); }
+    SedBase* get_choice(const std::string& item_id) const { return choices_.get(item_id); }
     void add_choices(const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); choices_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }
     void insert_choices(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) { SedBase* raw = obj.get(); choices_.insert(index, item_id, std::move(obj)); raw->attach(this, get_document()); }
     void remove_choices(const std::string& item_id) { choices_.remove(item_id); }
@@ -424,7 +424,7 @@ public:
     void unset_label() { values_.erase("label"); or_ref_is_ref_.erase("label"); }
 
     std::vector<std::string> get_extras() const { return extras_.ids(); }
-    Json get_extras_item(const std::string& item_id) const { return extras_.get(item_id); }
+    Json get_extra(const std::string& item_id) const { return extras_.get(item_id); }
     void add_extras(const std::string& item_id, const Json& value) { extras_.add(item_id, value); }
     void insert_extras(size_t index, const std::string& item_id, const Json& value) { extras_.insert(index, item_id, value); }
     void remove_extras(const std::string& item_id) { extras_.remove(item_id); }

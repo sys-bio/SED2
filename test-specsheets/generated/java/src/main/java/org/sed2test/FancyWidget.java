@@ -67,7 +67,7 @@ public final class FancyWidget extends SedBase {
     public void unsetTimeoutSeconds() { values.remove("timeoutSeconds"); }
 
     public List<String> getChoices() { return choices.ids(); }
-    public SedBase getChoicesItem(String itemId) { return choices.get(itemId); }
+    public SedBase getChoice(String itemId) { return choices.get(itemId); }
     public void addChoices(String itemId, SedBase obj) { choices.add(itemId, obj); obj.attach(this, getDocument()); }
     public void insertChoices(int index, String itemId, SedBase obj) { choices.insert(index, itemId, obj); obj.attach(this, getDocument()); }
     public void removeChoices(String itemId) { choices.remove(itemId); }

@@ -93,37 +93,37 @@ public class ApiTest {
     void idOfTopLevelTasksAndOutputs() {
         assertEquals(List.of("m1", "sim1", "loop1"), doc.getTasks());
         for (String id : doc.getTasks()) {
-            SedBase task = doc.getTasksItem(id);
+            SedBase task = doc.getTask(id);
             assertTrue(task.isSetId());
             assertEquals(id, task.getId());
         }
         assertEquals(List.of("rep1"), doc.getOutputs());
-        assertEquals("rep1", doc.getOutputsItem("rep1").getId());
+        assertEquals("rep1", doc.getOutput("rep1").getId());
     }
 
     @Test
     void idOfNestedElements() {
-        Loop loop = (Loop) doc.getTasksItem("loop1");
+        Loop loop = (Loop) doc.getTask("loop1");
         assertEquals(List.of("s1", "s2"), loop.getSubTasks());
         for (String id : loop.getSubTasks()) {
-            SedBase sub = loop.getSubTasksItem(id);
+            SedBase sub = loop.getSubTask(id);
             assertEquals(id, sub.getId());
             assertSame(loop, sub.getParent());      // the owning element, not the collection
         }
-        assertEquals("lv1", loop.getLoopVariablesItem("lv1").getId());
-        assertEquals("a1", loop.getAggregateOutputVariablesItem("a1").getId());
+        assertEquals("lv1", loop.getLoopVariable("lv1").getId());
+        assertEquals("a1", loop.getAggregateOutputVariable("a1").getId());
     }
 
     @Test
     void topLevelParentIsTheDocumentNotTheCollection() {
-        assertSame(doc, doc.getTasksItem("m1").getParent());
+        assertSame(doc, doc.getTask("m1").getParent());
     }
 
     @Test
     void idIsNotSetForElementsOutsideIdKeyedCollections() {
         assertFalse(doc.isSetId());
         assertThrows(ApiError.class, () -> doc.getId());
-        ExplicitODESimulation sim = (ExplicitODESimulation) doc.getTasksItem("sim1");
+        ExplicitODESimulation sim = (ExplicitODESimulation) doc.getTask("sim1");
         SedBase embedded = sim.getIndependentVariableRange();        // a single embedded child
         assertFalse(embedded.isSetId());
         assertThrows(ApiError.class, embedded::getId);
@@ -146,7 +146,7 @@ public class ApiTest {
 
         doc.setIdOnTasks("m2", "m3");                                // a renamed id
         assertEquals("m3", created.getId());
-        assertSame(created, doc.getTasksItem("m3"));
+        assertSame(created, doc.getTask("m3"));
 
         doc.removeTasks("m3");
         assertFalse(created.isSetId());
@@ -155,7 +155,7 @@ public class ApiTest {
 
     @Test
     void idOfCreatedElementInNestedCollection() {
-        Loop loop = (Loop) doc.getTasksItem("loop1");
+        Loop loop = (Loop) doc.getTask("loop1");
         ModelImport created = new ModelImport();
         loop.addSubTasks("s3", created);
         assertEquals("s3", created.getId());
@@ -165,7 +165,7 @@ public class ApiTest {
 
     @Test
     void idOfRenamedExistingElement() {
-        SedBase sim = doc.getTasksItem("sim1");
+        SedBase sim = doc.getTask("sim1");
         doc.setIdOnTasks("sim1", "sim_renamed");
         assertEquals("sim_renamed", sim.getId());
     }
@@ -174,7 +174,7 @@ public class ApiTest {
     void idOfUnregisteredNamespaceTaskHolder() throws IOException {
         String text = "{\"version\":\"v1.0.0\",\"tasks\":{\"x1\":{\"_type\":\"acme@Thing\",\"foo\":1}}}";
         SEDDocument d = Io.readFromString(text);
-        SedBase holder = d.getTasksItem("x1");
+        SedBase holder = d.getTask("x1");
         assertEquals("acme@Thing", holder.typeValue());
         assertEquals("x1", holder.getId());
     }
@@ -182,7 +182,7 @@ public class ApiTest {
     @Test
     void idIsNotPartOfTheSerializedDocument() {
         JsonNode before = doc.toJsonValue().deepCopy();
-        for (String id : doc.getTasks()) doc.getTasksItem(id).getId();
+        for (String id : doc.getTasks()) doc.getTask(id).getId();
         assertEquals(before, doc.toJsonValue());
     }
 
@@ -289,10 +289,10 @@ public class ApiTest {
 
     @Test
     void getSedReferenceReturnsTheElementItself() {
-        Loop loop = (Loop) doc.getTasksItem("loop1");
-        assertSame(loop.getSubTasksItem("s1"), References.getSedReference(doc, "#tasks:loop1:subTasks:s1").element);
+        Loop loop = (Loop) doc.getTask("loop1");
+        assertSame(loop.getSubTask("s1"), References.getSedReference(doc, "#tasks:loop1:subTasks:s1").element);
         References.Resolved out = References.getSedReference(doc, "#outputs:rep1");   // resolves, though validate() forbids referencing it
-        assertSame(doc.getOutputsItem("rep1"), out.element);
+        assertSame(doc.getOutput("rep1"), out.element);
         assertEquals("#outputs:rep1", out.prefix);
     }
 

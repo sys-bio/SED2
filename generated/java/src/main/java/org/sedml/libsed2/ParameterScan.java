@@ -71,14 +71,14 @@ public final class ParameterScan extends SedBase {
     public void removeParameterRanges(int index) { parameterRanges.remove(index); }
 
     public List<String> getSubTasks() { return subTasks.ids(); }
-    public SedBase getSubTasksItem(String itemId) { return subTasks.get(itemId); }
+    public SedBase getSubTask(String itemId) { return subTasks.get(itemId); }
     public void addSubTasks(String itemId, SedBase obj) { subTasks.add(itemId, obj); obj.attach(this, getDocument()); }
     public void insertSubTasks(int index, String itemId, SedBase obj) { subTasks.insert(index, itemId, obj); obj.attach(this, getDocument()); }
     public void removeSubTasks(String itemId) { subTasks.remove(itemId); }
     public void setIdOnSubTasks(String oldId, String newId) { subTasks.setId(oldId, newId); }
 
     public List<String> getAggregateOutputVariables() { return aggregateOutputVariables.ids(); }
-    public SedBase getAggregateOutputVariablesItem(String itemId) { return aggregateOutputVariables.get(itemId); }
+    public SedBase getAggregateOutputVariable(String itemId) { return aggregateOutputVariables.get(itemId); }
     public void addAggregateOutputVariables(String itemId, SedBase obj) { aggregateOutputVariables.add(itemId, obj); obj.attach(this, getDocument()); }
     public void insertAggregateOutputVariables(int index, String itemId, SedBase obj) { aggregateOutputVariables.insert(index, itemId, obj); obj.attach(this, getDocument()); }
     public void removeAggregateOutputVariables(String itemId) { aggregateOutputVariables.remove(itemId); }

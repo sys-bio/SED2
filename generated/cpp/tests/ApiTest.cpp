@@ -65,7 +65,7 @@ std::string describe(const ParsedReference& p) {
 }
 
 SedBase* sub_task(SEDDocument& doc, const std::string& loop_id, const std::string& sub_id) {
-    auto* loop = dynamic_cast<Loop*>(doc.get_tasks_item(loop_id));
+    auto* loop = dynamic_cast<Loop*>(doc.get_task(loop_id));
     EXPECT_NE(loop, nullptr);
     return loop ? loop->get_subTasks_item(sub_id) : nullptr;
 }
@@ -107,17 +107,17 @@ TEST(ApiTest, IdOfTopLevelTasksAndOutputs) {
     auto doc = load_doc();
     EXPECT_EQ(doc->get_tasks(), (Strings{"m1", "sim1", "loop1"}));
     for (const auto& id : doc->get_tasks()) {
-        SedBase* task = doc->get_tasks_item(id);
+        SedBase* task = doc->get_task(id);
         EXPECT_TRUE(task->is_set_id());
         EXPECT_EQ(task->get_id(), id);
     }
     EXPECT_EQ(doc->get_outputs(), (Strings{"rep1"}));
-    EXPECT_EQ(doc->get_outputs_item("rep1")->get_id(), "rep1");
+    EXPECT_EQ(doc->get_output("rep1")->get_id(), "rep1");
 }
 
 TEST(ApiTest, IdOfNestedElements) {
     auto doc = load_doc();
-    auto* loop = dynamic_cast<Loop*>(doc->get_tasks_item("loop1"));
+    auto* loop = dynamic_cast<Loop*>(doc->get_task("loop1"));
     ASSERT_NE(loop, nullptr);
     EXPECT_EQ(loop->get_subTasks(), (Strings{"s1", "s2"}));
     for (const auto& id : loop->get_subTasks()) {
@@ -131,14 +131,14 @@ TEST(ApiTest, IdOfNestedElements) {
 
 TEST(ApiTest, TopLevelParentIsTheDocumentNotTheCollection) {
     auto doc = load_doc();
-    EXPECT_EQ(doc->get_tasks_item("m1")->get_parent(), doc.get());
+    EXPECT_EQ(doc->get_task("m1")->get_parent(), doc.get());
 }
 
 TEST(ApiTest, IdIsNotSetForElementsOutsideIdKeyedCollections) {
     auto doc = load_doc();
     EXPECT_FALSE(doc->is_set_id());
     EXPECT_THROW(doc->get_id(), ApiError);
-    auto* sim = dynamic_cast<ExplicitODESimulation*>(doc->get_tasks_item("sim1"));
+    auto* sim = dynamic_cast<ExplicitODESimulation*>(doc->get_task("sim1"));
     ASSERT_NE(sim, nullptr);
     SedBase* embedded = sim->get_independentVariableRange();   // a single embedded child
     EXPECT_FALSE(embedded->is_set_id());
@@ -164,14 +164,14 @@ TEST(ApiTest, IdOfCreatedElementFollowsAddInsertRename) {
 
     doc->set_id_on_tasks("m2", "m3");                          // a renamed id
     EXPECT_EQ(c->get_id(), "m3");
-    EXPECT_EQ(doc->get_tasks_item("m3"), c);
+    EXPECT_EQ(doc->get_task("m3"), c);
     // (remove_tasks() destroys the element - the collection owns it - so a
     // removed element's id cannot be asked for in C++.)
 }
 
 TEST(ApiTest, IdOfCreatedElementInNestedCollection) {
     auto doc = load_doc();
-    auto* loop = dynamic_cast<Loop*>(doc->get_tasks_item("loop1"));
+    auto* loop = dynamic_cast<Loop*>(doc->get_task("loop1"));
     ASSERT_NE(loop, nullptr);
     auto created = std::make_unique<ModelImport>();
     ModelImport* c = created.get();
@@ -183,7 +183,7 @@ TEST(ApiTest, IdOfCreatedElementInNestedCollection) {
 
 TEST(ApiTest, IdOfRenamedExistingElement) {
     auto doc = load_doc();
-    SedBase* sim = doc->get_tasks_item("sim1");
+    SedBase* sim = doc->get_task("sim1");
     doc->set_id_on_tasks("sim1", "sim_renamed");
     EXPECT_EQ(sim->get_id(), "sim_renamed");
 }
@@ -191,7 +191,7 @@ TEST(ApiTest, IdOfRenamedExistingElement) {
 TEST(ApiTest, IdOfUnregisteredNamespaceTaskHolder) {
     auto doc = read_from_string(
         "{\"version\":\"v1.0.0\",\"tasks\":{\"x1\":{\"_type\":\"acme@Thing\",\"foo\":1}}}");
-    SedBase* holder = doc->get_tasks_item("x1");
+    SedBase* holder = doc->get_task("x1");
     ASSERT_TRUE(holder->get_type_value().has_value());
     EXPECT_EQ(*holder->get_type_value(), "acme@Thing");
     EXPECT_EQ(holder->get_id(), "x1");
@@ -200,7 +200,7 @@ TEST(ApiTest, IdOfUnregisteredNamespaceTaskHolder) {
 TEST(ApiTest, IdIsNotPartOfTheSerializedDocument) {
     auto doc = load_doc();
     Json before = doc->to_json_value();
-    for (const auto& id : doc->get_tasks()) doc->get_tasks_item(id)->get_id();
+    for (const auto& id : doc->get_tasks()) doc->get_task(id)->get_id();
     EXPECT_EQ(doc->to_json_value(), before);
 }
 
@@ -293,7 +293,7 @@ TEST(ApiTest, GetSedReferenceReturnsTheElementItself) {
     auto doc = load_doc();
     EXPECT_EQ(get_sed_reference(doc.get(), "#tasks:loop1:subTasks:s1").element, sub_task(*doc, "loop1", "s1"));
     ReferenceTarget out = get_sed_reference(doc.get(), "#outputs:rep1");   // resolves, though validate() forbids referencing it
-    EXPECT_EQ(out.element, doc->get_outputs_item("rep1"));
+    EXPECT_EQ(out.element, doc->get_output("rep1"));
     EXPECT_EQ(out.resolved_prefix.value_or("<none>"), "#outputs:rep1");
 }
 

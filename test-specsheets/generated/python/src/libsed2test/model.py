@@ -127,7 +127,7 @@ class TestDocument(SedBase):
     def get_widgets(self):
         return self._widgets.ids()
 
-    def get_widgets_item(self, item_id):
+    def get_widget(self, item_id):
         return self._widgets.get(item_id)
 
     def add_widgets(self, item_id, obj):
@@ -145,7 +145,7 @@ class TestDocument(SedBase):
     def get_reports(self):
         return self._reports.ids()
 
-    def get_reports_item(self, item_id):
+    def get_report(self, item_id):
         return self._reports.get(item_id)
 
     def add_reports(self, item_id, obj):
@@ -289,7 +289,7 @@ class FancyWidget(SedBase):
     def get_choices(self):
         return self._choices.ids()
 
-    def get_choices_item(self, item_id):
+    def get_choice(self, item_id):
         return self._choices.get(item_id)
 
     def add_choices(self, item_id, obj):
@@ -689,7 +689,7 @@ class TypesWidget(SedBase):
     def get_extras(self):
         return self._extras.ids()
 
-    def get_extras_item(self, item_id):
+    def get_extra(self, item_id):
         return self._extras.get(item_id)
 
     def add_extras(self, item_id, value):

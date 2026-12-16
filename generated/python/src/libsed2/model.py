@@ -171,7 +171,7 @@ class SEDDocument(SedBase):
     def get_constants(self):
         return self._constants.ids()
 
-    def get_constants_item(self, item_id):
+    def get_constant(self, item_id):
         return self._constants.get(item_id)
 
     def add_constants(self, item_id, value):
@@ -189,7 +189,7 @@ class SEDDocument(SedBase):
     def get_tasks(self):
         return self._tasks.ids()
 
-    def get_tasks_item(self, item_id):
+    def get_task(self, item_id):
         return self._tasks.get(item_id)
 
     def add_tasks(self, item_id, obj):
@@ -207,7 +207,7 @@ class SEDDocument(SedBase):
     def get_outputs(self):
         return self._outputs.ids()
 
-    def get_outputs_item(self, item_id):
+    def get_output(self, item_id):
         return self._outputs.get(item_id)
 
     def add_outputs(self, item_id, obj):
@@ -225,7 +225,7 @@ class SEDDocument(SedBase):
     def get_styles(self):
         return self._styles.ids()
 
-    def get_styles_item(self, item_id):
+    def get_style(self, item_id):
         return self._styles.get(item_id)
 
     def add_styles(self, item_id, obj):
@@ -3681,7 +3681,7 @@ class Loop(SedBase):
     def get_loop_variables(self):
         return self._loop_variables.ids()
 
-    def get_loop_variables_item(self, item_id):
+    def get_loop_variable(self, item_id):
         return self._loop_variables.get(item_id)
 
     def add_loop_variables(self, item_id, obj):
@@ -3699,7 +3699,7 @@ class Loop(SedBase):
     def get_sub_tasks(self):
         return self._sub_tasks.ids()
 
-    def get_sub_tasks_item(self, item_id):
+    def get_sub_task(self, item_id):
         return self._sub_tasks.get(item_id)
 
     def add_sub_tasks(self, item_id, obj):
@@ -3717,7 +3717,7 @@ class Loop(SedBase):
     def get_aggregate_output_variables(self):
         return self._aggregate_output_variables.ids()
 
-    def get_aggregate_output_variables_item(self, item_id):
+    def get_aggregate_output_variable(self, item_id):
         return self._aggregate_output_variables.get(item_id)
 
     def add_aggregate_output_variables(self, item_id, obj):
@@ -5964,7 +5964,7 @@ class ParameterScan(SedBase):
     def get_sub_tasks(self):
         return self._sub_tasks.ids()
 
-    def get_sub_tasks_item(self, item_id):
+    def get_sub_task(self, item_id):
         return self._sub_tasks.get(item_id)
 
     def add_sub_tasks(self, item_id, obj):
@@ -5982,7 +5982,7 @@ class ParameterScan(SedBase):
     def get_aggregate_output_variables(self):
         return self._aggregate_output_variables.ids()
 
-    def get_aggregate_output_variables_item(self, item_id):
+    def get_aggregate_output_variable(self, item_id):
         return self._aggregate_output_variables.get(item_id)
 
     def add_aggregate_output_variables(self, item_id, obj):
@@ -6383,7 +6383,7 @@ class Scatter(SedBase):
     def get_sub_tasks(self):
         return self._sub_tasks.ids()
 
-    def get_sub_tasks_item(self, item_id):
+    def get_sub_task(self, item_id):
         return self._sub_tasks.get(item_id)
 
     def add_sub_tasks(self, item_id, obj):
@@ -6401,7 +6401,7 @@ class Scatter(SedBase):
     def get_aggregate_output_variables(self):
         return self._aggregate_output_variables.ids()
 
-    def get_aggregate_output_variables_item(self, item_id):
+    def get_aggregate_output_variable(self, item_id):
         return self._aggregate_output_variables.get(item_id)
 
     def add_aggregate_output_variables(self, item_id, obj):
@@ -6894,7 +6894,7 @@ class Plot2D(SedBase):
     def get_curves(self):
         return self._curves.ids()
 
-    def get_curves_item(self, item_id):
+    def get_curve(self, item_id):
         return self._curves.get(item_id)
 
     def add_curves(self, item_id, obj):
@@ -7129,7 +7129,7 @@ class Plot3D(SedBase):
     def get_surfaces(self):
         return self._surfaces.ids()
 
-    def get_surfaces_item(self, item_id):
+    def get_surface(self, item_id):
         return self._surfaces.get(item_id)
 
     def add_surfaces(self, item_id, obj):

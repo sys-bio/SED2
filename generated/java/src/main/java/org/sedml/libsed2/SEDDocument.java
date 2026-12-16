@@ -57,28 +57,28 @@ public final class SEDDocument extends SedBase {
     public void unsetNotes() { values.remove("notes"); }
 
     public List<String> getConstants() { return constants.ids(); }
-    public JsonNode getConstantsItem(String itemId) { return constants.get(itemId); }
+    public JsonNode getConstant(String itemId) { return constants.get(itemId); }
     public void addConstants(String itemId, JsonNode value) { constants.add(itemId, value); }
     public void insertConstants(int index, String itemId, JsonNode value) { constants.insert(index, itemId, value); }
     public void removeConstants(String itemId) { constants.remove(itemId); }
     public void setIdOnConstants(String oldId, String newId) { constants.setId(oldId, newId); }
 
     public List<String> getTasks() { return tasks.ids(); }
-    public SedBase getTasksItem(String itemId) { return tasks.get(itemId); }
+    public SedBase getTask(String itemId) { return tasks.get(itemId); }
     public void addTasks(String itemId, SedBase obj) { tasks.add(itemId, obj); obj.attach(this, getDocument()); }
     public void insertTasks(int index, String itemId, SedBase obj) { tasks.insert(index, itemId, obj); obj.attach(this, getDocument()); }
     public void removeTasks(String itemId) { tasks.remove(itemId); }
     public void setIdOnTasks(String oldId, String newId) { tasks.setId(oldId, newId); }
 
     public List<String> getOutputs() { return outputs.ids(); }
-    public SedBase getOutputsItem(String itemId) { return outputs.get(itemId); }
+    public SedBase getOutput(String itemId) { return outputs.get(itemId); }
     public void addOutputs(String itemId, SedBase obj) { outputs.add(itemId, obj); obj.attach(this, getDocument()); }
     public void insertOutputs(int index, String itemId, SedBase obj) { outputs.insert(index, itemId, obj); obj.attach(this, getDocument()); }
     public void removeOutputs(String itemId) { outputs.remove(itemId); }
     public void setIdOnOutputs(String oldId, String newId) { outputs.setId(oldId, newId); }
 
     public List<String> getStyles() { return styles.ids(); }
-    public SedBase getStylesItem(String itemId) { return styles.get(itemId); }
+    public SedBase getStyle(String itemId) { return styles.get(itemId); }
     public void addStyles(String itemId, SedBase obj) { styles.add(itemId, obj); obj.attach(this, getDocument()); }
     public void insertStyles(int index, String itemId, SedBase obj) { styles.insert(index, itemId, obj); obj.attach(this, getDocument()); }
     public void removeStyles(String itemId) { styles.remove(itemId); }

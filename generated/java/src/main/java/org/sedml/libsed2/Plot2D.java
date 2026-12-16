@@ -78,7 +78,7 @@ public final class Plot2D extends SedBase {
     public void unsetNotes() { values.remove("notes"); }
 
     public List<String> getCurves() { return curves.ids(); }
-    public SedBase getCurvesItem(String itemId) { return curves.get(itemId); }
+    public SedBase getCurve(String itemId) { return curves.get(itemId); }
     public void addCurves(String itemId, SedBase obj) { curves.add(itemId, obj); obj.attach(this, getDocument()); }
     public void insertCurves(int index, String itemId, SedBase obj) { curves.insert(index, itemId, obj); obj.attach(this, getDocument()); }
     public void removeCurves(String itemId) { curves.remove(itemId); }

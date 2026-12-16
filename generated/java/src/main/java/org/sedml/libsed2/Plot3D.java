@@ -78,7 +78,7 @@ public final class Plot3D extends SedBase {
     public void unsetNotes() { values.remove("notes"); }
 
     public List<String> getSurfaces() { return surfaces.ids(); }
-    public SedBase getSurfacesItem(String itemId) { return surfaces.get(itemId); }
+    public SedBase getSurface(String itemId) { return surfaces.get(itemId); }
     public void addSurfaces(String itemId, SedBase obj) { surfaces.add(itemId, obj); obj.attach(this, getDocument()); }
     public void insertSurfaces(int index, String itemId, SedBase obj) { surfaces.insert(index, itemId, obj); obj.attach(this, getDocument()); }
     public void removeSurfaces(String itemId) { surfaces.remove(itemId); }
