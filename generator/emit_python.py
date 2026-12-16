@@ -21,7 +21,7 @@ from __future__ import annotations
 import json
 import os
 import re
-from .spec import SpecModel, FieldType, Field, FlatClass
+from .spec import SpecModel, FieldType, Field, FlatClass, singular
 
 # Every FieldType.kind that gets the 5-accessor OrRef split (getXValue/
 # getXRef/setXValue/setXRef/isXRef - see Design.md's Classes section). The
@@ -2934,12 +2934,13 @@ def _leaf_accessors(cls_name: str, f: Field) -> str:
 
 def _collection_accessors(f: Field, model: SpecModel) -> str:
     py = _pyname(f.name)
+    item = singular(py)
     t = f.type
     lines = []
     if t.kind == "dict":
         disc = t.item_discriminator
         lines.append(f"    def get_{py}(self):\n        return self._{py}.ids()\n")
-        lines.append(f"    def get_{py}_item(self, item_id):\n        return self._{py}.get(item_id)\n")
+        lines.append(f"    def get_{item}(self, item_id):\n        return self._{py}.get(item_id)\n")
         lines.append(f"    def add_{py}(self, item_id, obj):\n        self._{py}.add(item_id, obj); obj._attach(self, self.get_document())\n")
         lines.append(f"    def insert_{py}(self, index, item_id, obj):\n        self._{py}.insert(index, item_id, obj); obj._attach(self, self.get_document())\n")
         lines.append(f"    def remove_{py}(self, item_id):\n        self._{py}.remove(item_id)\n")
@@ -2950,7 +2951,7 @@ def _collection_accessors(f: Field, model: SpecModel) -> str:
         # instances - so no ._attach() call (SEDDocument.constants today;
         # see spec.py's _classify_type additionalProperties branch).
         lines.append(f"    def get_{py}(self):\n        return self._{py}.ids()\n")
-        lines.append(f"    def get_{py}_item(self, item_id):\n        return self._{py}.get(item_id)\n")
+        lines.append(f"    def get_{item}(self, item_id):\n        return self._{py}.get(item_id)\n")
         lines.append(f"    def add_{py}(self, item_id, value):\n        self._{py}.add(item_id, value)\n")
         lines.append(f"    def insert_{py}(self, index, item_id, value):\n        self._{py}.insert(index, item_id, value)\n")
         lines.append(f"    def remove_{py}(self, item_id):\n        self._{py}.remove(item_id)\n")

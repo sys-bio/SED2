@@ -83,34 +83,34 @@ def test_math_field_that_is_only_a_reference_is_still_math(doc):
 
 def test_id_of_top_level_tasks_and_outputs(doc):
     for task_id in doc.get_tasks():
-        task = doc.get_tasks_item(task_id)
+        task = doc.get_task(task_id)
         assert task.is_set_id()
         assert task.get_id() == task_id
     assert doc.get_tasks() == ["m1", "sim1", "loop1"]
     assert doc.get_outputs() == ["rep1"]
-    assert doc.get_outputs_item("rep1").get_id() == "rep1"
+    assert doc.get_output("rep1").get_id() == "rep1"
 
 
 def test_id_of_nested_elements(doc):
-    loop = doc.get_tasks_item("loop1")
+    loop = doc.get_task("loop1")
     assert loop.get_sub_tasks() == ["s1", "s2"]
     for sub_id in loop.get_sub_tasks():
-        sub = loop.get_sub_tasks_item(sub_id)
+        sub = loop.get_sub_task(sub_id)
         assert sub.get_id() == sub_id
         assert sub.get_parent() is loop           # the owning element, not the collection
-    assert loop.get_loop_variables_item("lv1").get_id() == "lv1"
-    assert loop.get_aggregate_output_variables_item("a1").get_id() == "a1"
+    assert loop.get_loop_variable("lv1").get_id() == "lv1"
+    assert loop.get_aggregate_output_variable("a1").get_id() == "a1"
 
 
 def test_top_level_parent_is_the_document_not_the_collection(doc):
-    assert doc.get_tasks_item("m1").get_parent() is doc
+    assert doc.get_task("m1").get_parent() is doc
 
 
 def test_id_is_not_set_for_elements_outside_id_keyed_collections(doc):
     assert not doc.is_set_id()
     with pytest.raises(t.ApiError):
         doc.get_id()
-    sim = doc.get_tasks_item("sim1")
+    sim = doc.get_task("sim1")
     embedded = sim.get_independent_variable_range()          # a single embedded child
     assert not embedded.is_set_id()
     with pytest.raises(t.ApiError):
@@ -134,7 +134,7 @@ def test_id_of_created_element_follows_add_insert_rename_remove(doc):
 
     doc.set_id_on_tasks("m2", "m3")                           # a renamed id
     assert created.get_id() == "m3"
-    assert doc.get_tasks_item("m3") is created
+    assert doc.get_task("m3") is created
 
     doc.remove_tasks("m3")
     assert not created.is_set_id()
@@ -143,7 +143,7 @@ def test_id_of_created_element_follows_add_insert_rename_remove(doc):
 
 
 def test_id_of_created_element_in_nested_collection(doc):
-    loop = doc.get_tasks_item("loop1")
+    loop = doc.get_task("loop1")
     created = t.ModelImport()
     loop.add_sub_tasks("s3", created)
     assert created.get_id() == "s3"
@@ -152,7 +152,7 @@ def test_id_of_created_element_in_nested_collection(doc):
 
 
 def test_id_of_renamed_existing_element(doc):
-    sim = doc.get_tasks_item("sim1")
+    sim = doc.get_task("sim1")
     doc.set_id_on_tasks("sim1", "sim_renamed")
     assert sim.get_id() == "sim_renamed"
 
@@ -160,7 +160,7 @@ def test_id_of_renamed_existing_element(doc):
 def test_id_of_unregistered_namespace_task_holder():
     text = json.dumps({"version": "v1.0.0", "tasks": {"x1": {"_type": "acme@Thing", "foo": 1}}})
     d = t.read_from_string(text)
-    holder = d.get_tasks_item("x1")
+    holder = d.get_task("x1")
     assert holder.get_type() == "acme@Thing"
     assert holder.get_id() == "x1"
 
@@ -168,7 +168,7 @@ def test_id_of_unregistered_namespace_task_holder():
 def test_id_is_not_part_of_the_serialized_document(doc):
     before = doc.to_json_value()
     for task_id in doc.get_tasks():
-        doc.get_tasks_item(task_id).get_id()
+        doc.get_task(task_id).get_id()
     assert doc.to_json_value() == before
 
 
@@ -243,9 +243,9 @@ def test_get_sed_reference_resolves_tasks(doc, ref, task_id, prefix):
 
 def test_get_sed_reference_returns_the_element_itself(doc):
     target, _ = t.get_sed_reference(doc, "#tasks:loop1:subTasks:s1")
-    assert target is doc.get_tasks_item("loop1").get_sub_tasks_item("s1")
+    assert target is doc.get_task("loop1").get_sub_task("s1")
     target, prefix = t.get_sed_reference(doc, "#outputs:rep1")   # resolves, though validate() forbids referencing it
-    assert target is doc.get_outputs_item("rep1")
+    assert target is doc.get_output("rep1")
     assert prefix == "#outputs:rep1"
 
 

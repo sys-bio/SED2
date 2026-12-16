@@ -29,7 +29,7 @@ def check(*, document, make_problem, is_reference, parse_reference):
     problems = []
     ids = document.get_constants()
     for i, cid in enumerate(ids):
-        value = document.get_constants_item(cid)
+        value = document.get_constant(cid)
         if not is_reference(value):
             continue
         parsed = parse_reference(value)

@@ -64,7 +64,7 @@ from __future__ import annotations
 
 import json as _json
 import os
-from .spec import SpecModel, Field, FlatClass
+from .spec import SpecModel, Field, FlatClass, singular
 
 NS = "sed2test"
 
@@ -1832,11 +1832,12 @@ def _child_accessors_cpp(f: Field) -> str:
 
 def _collection_accessors_cpp(f: Field) -> str:
     ident = _cpp_ident(f.name)
+    item = singular(ident)
     name_lit = _cpp_lit(f.name)
     lines = []
     if f.type.kind == "dict":
         lines.append(f"    std::vector<std::string> get_{ident}() const {{ return {ident}_.ids(); }}")
-        lines.append(f"    SedBase* get_{ident}_item(const std::string& item_id) const {{ return {ident}_.get(item_id); }}")
+        lines.append(f"    SedBase* get_{item}(const std::string& item_id) const {{ return {ident}_.get(item_id); }}")
         lines.append(f"    void add_{ident}(const std::string& item_id, std::unique_ptr<SedBase> obj) {{ "
                       f"SedBase* raw = obj.get(); {ident}_.add(item_id, std::move(obj)); raw->attach(this, get_document()); }}")
         lines.append(f"    void insert_{ident}(size_t index, const std::string& item_id, std::unique_ptr<SedBase> obj) {{ "
@@ -1850,7 +1851,7 @@ def _collection_accessors_cpp(f: Field) -> str:
         # generator/emit_python.py's _collection_accessors any-dict
         # branch).
         lines.append(f"    std::vector<std::string> get_{ident}() const {{ return {ident}_.ids(); }}")
-        lines.append(f"    Json get_{ident}_item(const std::string& item_id) const {{ return {ident}_.get(item_id); }}")
+        lines.append(f"    Json get_{item}(const std::string& item_id) const {{ return {ident}_.get(item_id); }}")
         lines.append(f"    void add_{ident}(const std::string& item_id, const Json& value) {{ {ident}_.add(item_id, value); }}")
         lines.append(f"    void insert_{ident}(size_t index, const std::string& item_id, const Json& value) {{ {ident}_.insert(index, item_id, value); }}")
         lines.append(f"    void remove_{ident}(const std::string& item_id) {{ {ident}_.remove(item_id); }}")
