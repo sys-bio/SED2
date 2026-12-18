@@ -4937,7 +4937,9 @@ Not independently referenceable - only exists as a named child of a `Plot`-deriv
 
 ##### What it does
 
-`AbstractCurve` is the base class (see `auxiliary/AbstractCurve`); `Curve` is its only concrete subclass so far, always pinning `_type` to `"curve"` (a `ShadedArea` subclass, matching SED-ML, is expected to join it later - `AbstractCurve`'s `oneOf` is generated, so adding that branch needs no edit here). `Curve` composes `AbstractCurve`'s `AbstractCurveCommon` mixin - `x`, `order`, `style`, `yAxis` - and adds its own `curveType` (`"points"`, `"bar"`, `"barStacked"`, `"horizontalBar"`, `"horizontalBarStacked"`, or `"shadedArea"`), the `y` data reference, and the error-bar fields `xErrorLower`/`xErrorUpper`/`yErrorLower`/`yErrorUpper`. `yFrom`/`yTo` are meaningful only when `curveType` is `"shadedArea"`.
+A `Curve` inherits from `AbstractCurve` and defines a single plotted curve, according to its attributes.  It takes a single vector of data (`y`) and plots it against the `x` vector.  Optionally, you can add error bars for either the x or the y axes, say whether you're using the right or left y axis, and set the appearance and range of the curve.
+
+The `name` of the `Curve` (inherited from `SedBase`), if present, is used as the label for the curve, in the plot's legend (if present).
 
 **One schema file in this folder.** `schema.json` defines `Curve` itself, composing `AbstractCurve`'s `AbstractCurveCommon` mixin (in `auxiliary/AbstractCurve/v1.0.0/common.schema.json`) via `allOf`, plus its own `_type`/`curveType`/`y`/error-bar/`yFrom`/`yTo` fields.
 
